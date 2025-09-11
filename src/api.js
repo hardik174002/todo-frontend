@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8082/api";
+const API_BASE = "http://app:8082/api";
 
 async function handleResponse(res) {
   const text = await res.text();

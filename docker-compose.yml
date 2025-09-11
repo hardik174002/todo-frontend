@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  web:
+    image: node:18
+    working_dir: /app
+    ports:
+      - "3000:3000"   # react dev server port
+    volumes:
+      - ./:/app
+      - /app/node_modules  # container's node_modules (keeps host clean)
+    command: ["npm", "start"]
+    environment:
+      - CHOKIDAR_USEPOLLING=true  # useful on some hosts (mac/vm)
